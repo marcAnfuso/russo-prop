@@ -5,6 +5,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import PropertyCard from "@/components/PropertyCard";
+import { useNavidadActive } from "@/components/navidad/useNavidadActive";
+import { AdornosEstilos, CardDecorada, type Deco } from "@/components/navidad/Adornos";
+
+// Navidad: sin acebo acá, que choca con la cinta "Exclusiva" de arriba a la izquierda.
+const DECOS_NAVIDAD: Deco[] = ["bola", "luces", "mono"];
 import type { Property } from "@/data/types";
 
 export default function FeaturedProperties({
@@ -14,6 +19,7 @@ export default function FeaturedProperties({
 }) {
   const featured = properties.slice(0, 12);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const navidad = useNavidadActive();
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(false);
 
@@ -100,9 +106,10 @@ export default function FeaturedProperties({
 
           <div
             ref={scrollRef}
-            className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 px-4 sm:px-6 lg:px-8 no-scrollbar"
+            className={`flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 px-4 sm:px-6 lg:px-8 no-scrollbar ${navidad ? "pt-6" : ""}`}
           >
-            {featured.map((property) => (
+            {navidad && <AdornosEstilos />}
+            {featured.map((property, i) => (
               <div
                 key={property.id}
                 className="snap-start shrink-0 w-[82%] sm:w-[48%] md:w-[32%] relative"
@@ -121,7 +128,13 @@ export default function FeaturedProperties({
                     ★ Exclusiva
                   </div>
                 </div>
-                <PropertyCard property={property} compact hideOperationBadge />
+                {navidad ? (
+                  <CardDecorada deco={DECOS_NAVIDAD[i % DECOS_NAVIDAD.length]}>
+                    <PropertyCard property={property} compact hideOperationBadge />
+                  </CardDecorada>
+                ) : (
+                  <PropertyCard property={property} compact hideOperationBadge />
+                )}
               </div>
             ))}
           </div>

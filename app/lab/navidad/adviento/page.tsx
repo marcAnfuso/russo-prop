@@ -1,5 +1,5 @@
 import NavidadShell from "../_components/NavidadShell";
-import NavidadStrip from "../_components/NavidadStrip";
+import NavidadStrip from "@/components/navidad/NavidadStrip";
 import EdificioAdviento, { type PropAdviento } from "../_components/EdificioAdviento";
 import RussiaFabGorro from "../_components/RussiaFabGorro";
 import { getHomeFeatured } from "@/lib/homepage-lists";

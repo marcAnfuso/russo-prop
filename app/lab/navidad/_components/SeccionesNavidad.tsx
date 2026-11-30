@@ -2,7 +2,7 @@
 
 import PropertyCard from "@/components/PropertyCard";
 import type { Property } from "@/data/types";
-import { AdornosEstilos, BolitaEscondida, CardDecorada, type Deco } from "./Adornos";
+import { AdornosEstilos, BolitaEscondida, CardDecorada, type Deco } from "@/components/navidad/Adornos";
 
 /** Decoración de cada card, en orden. Las "bolitas" doradas son las escondidas. */
 const DESTACADAS: { deco: Deco; bolita?: string; nota?: number }[] = [

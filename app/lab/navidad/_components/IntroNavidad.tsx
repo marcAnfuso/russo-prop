@@ -4,9 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { RotateCcw } from "lucide-react";
 import IntroStage from "@/components/halloween/intro/IntroStage";
-import { EVENTO_INTRO_FIN } from "./useArranque";
+import { EVENTO_INTRO_FIN } from "@/components/navidad/useArranque";
 
-const EscenaGlobo = dynamic(() => import("../intro/_components/EscenaGlobo"), { ssr: false });
+const EscenaGlobo = dynamic(() => import("@/components/navidad/intro/EscenaGlobo"), { ssr: false });
 const CLAVE = "russo_intro_navidad";
 
 /**

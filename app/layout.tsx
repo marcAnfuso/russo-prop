@@ -11,6 +11,9 @@ import MundialDecorations from "@/components/mundial/MundialDecorations";
 import SiteContentOffset from "@/components/mundial/SiteContentOffset";
 import IntroHalloween from "@/components/halloween/intro/IntroHalloween";
 import IntroHalloweenScript from "@/components/halloween/intro/IntroHalloweenScript";
+import IntroNavidadScript from "@/components/navidad/intro/IntroNavidadScript";
+import IntroNavidadHome from "@/components/navidad/intro/IntroNavidadHome";
+import NavidadDecorations from "@/components/navidad/NavidadDecorations";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -94,6 +97,7 @@ export default function RootLayout({
       </head>
       <body>
         <IntroHalloweenScript />
+        <IntroNavidadScript />
         <NextTopLoader
           color="#e6007e"
           height={3}
@@ -134,6 +138,8 @@ export default function RootLayout({
         <RussiaWidget />
         <MundialDecorations />
         <IntroHalloween />
+        <IntroNavidadHome />
+        <NavidadDecorations />
         {/* Tracker propio · pageviews + base para fases siguientes */}
         <Suspense fallback={null}>
           <AnalyticsTracker />

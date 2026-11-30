@@ -8,6 +8,9 @@ import HeroPatrioUnderline from "@/components/mundial/HeroPatrioUnderline";
 import { useHalloweenActive } from "@/components/halloween/useHalloweenActive";
 import CalabazaUnderline from "@/components/halloween/CalabazaUnderline";
 import TelaranaOverlay from "@/components/halloween/TelaranaOverlay";
+import { useNavidadActive } from "@/components/navidad/useNavidadActive";
+import { GuirnaldaPino, TituloNavidad } from "@/components/navidad/AdornosTitulo";
+import FuegosOverlay from "@/components/navidad/FuegosOverlay";
 
 /**
  * `underline` permite reemplazar el garabato bajo "empieza acá" desde afuera
@@ -19,7 +22,10 @@ import TelaranaOverlay from "@/components/halloween/TelaranaOverlay";
 export default function Hero({ underline, titulo }: { underline?: React.ReactNode; titulo?: React.ReactNode } = {}) {
   const mundial = useMundialActive();
   const halloween = useHalloweenActive() && !mundial;
-  return (
+  // Navidad: botita en "hogar", guirnalda de pino bajo "empieza acá" y fuegos
+  // si tocás el cielo. Sólo cuando nadie pasó adornos propios (el lab).
+  const navidad = useNavidadActive() && !mundial && !halloween && !underline && !titulo;
+  const seccion = (
     <section className="relative -mt-[72px] min-h-[72vh] md:min-h-screen flex items-center justify-center">
       <div className="absolute inset-0 overflow-hidden">
         <Image
@@ -67,11 +73,13 @@ export default function Hero({ underline, titulo }: { underline?: React.ReactNod
           className="font-display font-bold text-white tracking-tight mb-10 text-5xl sm:text-6xl lg:text-7xl leading-[1.05]"
           style={{ textShadow: "0 2px 30px rgba(0,0,0,0.35)" }}
         >
-          {titulo ?? "Tu próximo hogar"}
+          {titulo ?? (navidad ? <TituloNavidad /> : "Tu próximo hogar")}
           <br />
           <span className="relative inline-block">
             <span className="relative z-10">empieza acá</span>
-            {underline ?? (mundial ? (
+            {underline ?? (navidad ? (
+              <GuirnaldaPino />
+            ) : mundial ? (
               <HeroPatrioUnderline />
             ) : halloween ? (
               <CalabazaUnderline />
@@ -107,4 +115,5 @@ export default function Hero({ underline, titulo }: { underline?: React.ReactNod
       {halloween && !underline && <TelaranaOverlay />}
     </section>
   );
+  return navidad ? <FuegosOverlay>{seccion}</FuegosOverlay> : seccion;
 }

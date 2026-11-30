@@ -174,10 +174,16 @@ export default function Trineo({ lab = false, demoraMs = 2200, texto = "Está ll
     if (!lab) {
       try {
         if (localStorage.getItem(CLAVE) === hoyAR()) return;
-        localStorage.setItem(CLAVE, hoyAR());
       } catch { /* sin storage: pasa igual */ }
     }
-    const t = setTimeout(volar, demoraMs);
+    // Se marca "visto hoy" recién cuando sale: si el efecto se corta antes
+    // (navegación, doble montaje), la próxima vez pasa igual.
+    const t = setTimeout(() => {
+      if (!lab) {
+        try { localStorage.setItem(CLAVE, hoyAR()); } catch { /* noop */ }
+      }
+      volar();
+    }, demoraMs);
     return () => clearTimeout(t);
   }, [lab, demoraMs, volar, listo]);
 

@@ -1,11 +1,11 @@
 import NavidadShell from "../_components/NavidadShell";
-import NavidadStrip from "../_components/NavidadStrip";
-import FuegosOverlay from "../_components/FuegosOverlay";
+import NavidadStrip from "@/components/navidad/NavidadStrip";
+import FuegosOverlay from "@/components/navidad/FuegosOverlay";
 import BengalaUnderline from "../_components/BengalaUnderline";
-import RussiaRobot from "../_components/RussiaRobot";
-import Trineo from "../_components/Trineo";
+import RussiaRobot from "@/components/navidad/RussiaRobot";
+import Trineo from "@/components/navidad/Trineo";
 import SeccionesNavidad from "../_components/SeccionesNavidad";
-import { BolitaEscondida } from "../_components/Adornos";
+import { BolitaEscondida } from "@/components/navidad/Adornos";
 import Hero from "@/components/Hero";
 import { getHomeFeatured, getHomeNewListings } from "@/lib/homepage-lists";
 

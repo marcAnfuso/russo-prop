@@ -1,5 +1,5 @@
 import NavidadShell from "../_components/NavidadShell";
-import NavidadStrip from "../_components/NavidadStrip";
+import NavidadStrip from "@/components/navidad/NavidadStrip";
 import GuirnaldaOverlay from "../_components/GuirnaldaOverlay";
 import MonoUnderline from "../_components/MonoUnderline";
 import RussiaFabGorro from "../_components/RussiaFabGorro";

@@ -26,15 +26,17 @@ function cuentaRegresiva(now: number): { titulo: string; frase: string } {
 /**
  * Cintillo slim (como el del Mundial y Halloween), navy con acento dorado.
  * Dos modos: frase fija, o cuenta regresiva al brindis (el que pegó en el
- * Mundial fue justamente el countdown). En producción iría dentro del
- * navbar; acá va fijo debajo para el mockup.
+ * Mundial fue justamente el countdown). En producción va dentro del navbar
+ * (`enNavbar`, sin botón de cerrar: el alto lo reserva SiteContentOffset);
+ * en el lab va fijo debajo, para el mockup.
  */
 export default function NavidadStrip({
   modo = "frase",
   emoji = "🎄",
   titulo = "Se vienen las fiestas.",
   frase = "Que el 2027 te encuentre en casa nueva.",
-}: { modo?: "frase" | "countdown"; emoji?: string; titulo?: string; frase?: string } = {}) {
+  enNavbar = false,
+}: { modo?: "frase" | "countdown"; emoji?: string; titulo?: string; frase?: string; enNavbar?: boolean } = {}) {
   const [open, setOpen] = useState(true);
   const [texto, setTexto] = useState<{ titulo: string; frase: string } | null>(null);
   useEffect(() => {
@@ -47,14 +49,14 @@ export default function NavidadStrip({
   if (!open) return null;
   const t = modo === "countdown" ? texto ?? { titulo: " ", frase: " " } : { titulo, frase };
   return (
-    <div className="fixed left-0 right-0 top-[72px] z-40 w-full bg-navy text-white">
+    <div className={enNavbar ? "w-full bg-navy text-white" : "fixed left-0 right-0 top-[72px] z-40 w-full bg-navy text-white"}>
       <div className="mx-auto flex h-9 max-w-6xl items-center justify-center gap-2 overflow-hidden whitespace-nowrap px-3 text-[12px] font-medium sm:gap-2.5 sm:px-4 sm:text-[12.5px]">
         <span aria-hidden="true">{emoji}</span>
         <span className="font-semibold tabular-nums">{t.titulo}</span>
         <span className="hidden sm:inline text-amber-300">{t.frase}</span>
-        <button type="button" onClick={() => setOpen(false)} aria-label="Cerrar" className="absolute right-3 rounded p-1 text-white/60 hover:text-white">
+        {!enNavbar && <button type="button" onClick={() => setOpen(false)} aria-label="Cerrar" className="absolute right-3 rounded p-1 text-white/60 hover:text-white">
           <X className="h-3.5 w-3.5" />
-        </button>
+        </button>}
       </div>
     </div>
   );

@@ -9,6 +9,9 @@ import Vincha from "@/components/mundial/Vincha";
 import { useHalloweenActive } from "@/components/halloween/useHalloweenActive";
 import RussiaCalabaza from "@/components/halloween/RussiaCalabaza";
 import SombreroBruja from "@/components/halloween/SombreroBruja";
+import { useNavidadActive } from "@/components/navidad/useNavidadActive";
+import { useIntroTerminada } from "@/components/navidad/useIntroTerminada";
+import RussiaRobot from "@/components/navidad/RussiaRobot";
 
 const ONBOARDING_KEY = "russo_russia_onboarded";
 const POPUP_KEY = "russo_new_web_popup_dismissed_at";
@@ -17,6 +20,9 @@ export default function RussiaWidget() {
   const pathname = usePathname();
   const mundial = useMundialActive();
   const halloween = useHalloweenActive() && !mundial;
+  // Navidad: Russia se disfraza de Rudolf (el reno); el chat es el mismo.
+  const navidad = useNavidadActive() && !mundial && !halloween;
+  const introTerminada = useIntroTerminada();
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
@@ -27,7 +33,7 @@ export default function RussiaWidget() {
   // No montar en /demo/russia (ya tiene su propio chat full-screen) ni
   // en /admin/* (paneles internos) ni en /lab/mundial/* (cada prototipo
   // monta su propio demo del FAB), ídem /lab/halloween
-  const hideOn = ["/demo/russia", "/lab/mundial", "/lab/halloween"];
+  const hideOn = ["/demo/russia", "/lab/mundial", "/lab/halloween", "/lab/navidad"];
   const isHidden =
     hideOn.some((p) => pathname?.startsWith(p)) ||
     pathname?.startsWith("/admin");
@@ -140,6 +146,8 @@ export default function RussiaWidget() {
 
   return (
     <>
+      {/* Navidad: Rudolf toma el lugar del FAB (abre este mismo chat). */}
+      {navidad && introTerminada && <RussiaRobot variante="reno" saludoPorSesion />}
       {/* FAB · esquina inferior izquierda · over WhatsApp que está a la
           derecha. z-40 para no chocar con el modal (z-60). */}
       <button
@@ -149,6 +157,7 @@ export default function RussiaWidget() {
         className={`fixed bottom-6 left-6 z-40 group flex items-center gap-3 ${
           breathe ? "russia-fab-breathe" : ""
         }`}
+        style={navidad ? { display: "none" } : undefined}
       >
         <div className="relative">
           {/* Glow magenta sutil detrás · más visible cuando breathe */}

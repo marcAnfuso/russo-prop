@@ -148,7 +148,7 @@ const TEXTOS: Record<"robot" | "reno", { hola: Globo; presenta: Globo | null; tr
   },
 };
 
-export default function RussiaRobot({ totalBolitas = 5, variante = "robot", esperar }: { totalBolitas?: number; variante?: "robot" | "reno"; esperar?: string }) {
+export default function RussiaRobot({ totalBolitas = 5, variante = "robot", esperar, saludoPorSesion = false }: { totalBolitas?: number; variante?: "robot" | "reno"; esperar?: string; /** En el sitio real: el globito de saludo sale una vez por sesión, no en cada página. */ saludoPorSesion?: boolean }) {
   const tx = TEXTOS[variante];
   const listo = useArranque(esperar);
   const [visible, setVisible] = useState(false);
@@ -169,12 +169,22 @@ export default function RussiaRobot({ totalBolitas = 5, variante = "robot", espe
   useEffect(() => {
     if (!listo) return;
     despues(900, () => { setVisible(true); gestoBreve("salta", 700); });
-    despues(1500, () => { setGlobo(tx.hola); gestoBreve("habla", 1400); });
+    let saludar = true;
+    if (saludoPorSesion) {
+      try { saludar = !sessionStorage.getItem("russo_rudolf_saludo"); } catch { /* sin storage: saluda */ }
+    }
+    if (saludar) despues(1500, () => {
+      if (saludoPorSesion) {
+        try { sessionStorage.setItem("russo_rudolf_saludo", "1"); } catch { /* noop */ }
+      }
+      setGlobo(tx.hola);
+      gestoBreve("habla", 1400);
+    });
     if (tx.presenta) { const p = tx.presenta; despues(9500, () => setGlobo(p)); }
     if (variante === "robot") despues(15000, () => setGlobo((g) => g && { titulo: "Psst… 🤫", texto: `Escondí ${totalBolitas} bolitas doradas en esta página. ¿Las encontrás?` }));
     const t = timers.current;
     return () => t.forEach(clearTimeout);
-  }, [gestoBreve, totalBolitas, listo, tx, variante]);
+  }, [gestoBreve, totalBolitas, listo, tx, variante, saludoPorSesion]);
 
   // Cuando pasa el trineo, Russia avisa y lo sigue con la mirada.
   useEffect(() => {

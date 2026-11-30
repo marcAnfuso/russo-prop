@@ -8,7 +8,7 @@ import Hero from "@/components/Hero";
 import IntroStage from "@/components/halloween/intro/IntroStage";
 
 const ESCENAS = {
-  globo: dynamic(() => import("./EscenaGlobo"), { ssr: false }),
+  globo: dynamic(() => import("@/components/navidad/intro/EscenaGlobo"), { ssr: false }),
   regalo: dynamic(() => import("./EscenaRegalo"), { ssr: false }),
   brindis: dynamic(() => import("./EscenaBrindis"), { ssr: false }),
 };
