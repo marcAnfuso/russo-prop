@@ -105,13 +105,27 @@ export default function Navbar() {
                     }`}
                   >
                     {label}
-                    <span
-                      className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-magenta rounded-full transition-all duration-200 ${
-                        isActive
-                          ? "w-4"
-                          : "w-0 group-hover/nav:w-4"
-                      }`}
-                    />
+                    {navidad && isActive ? (
+                      // Navidad: en vez de la rayita, una tira de lucecitas.
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 30 10"
+                        className="nav-luces absolute -bottom-1 left-1/2 h-2.5 w-[30px] -translate-x-1/2 overflow-visible"
+                      >
+                        <path d="M1 2 Q 15 7, 29 2" stroke="#166534" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+                        <ellipse className="nav-luz" cx="7" cy="5.6" rx="2.1" ry="2.6" fill="#ef4444" />
+                        <ellipse className="nav-luz" cx="15" cy="6.8" rx="2.1" ry="2.6" fill="#fbbf24" style={{ animationDelay: "0.5s" }} />
+                        <ellipse className="nav-luz" cx="23" cy="5.6" rx="2.1" ry="2.6" fill="#e6007e" style={{ animationDelay: "1s" }} />
+                      </svg>
+                    ) : (
+                      <span
+                        className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-magenta rounded-full transition-all duration-200 ${
+                          isActive
+                            ? "w-4"
+                            : "w-0 group-hover/nav:w-4"
+                        }`}
+                      />
+                    )}
                   </Link>
                 </li>
               );
@@ -287,6 +301,13 @@ export default function Navbar() {
           </Link>
         </div>
       </div>
+      {navidad && (
+        <style jsx global>{`
+          .nav-luz { animation: nav-luz 1.8s ease-in-out infinite; filter: drop-shadow(0 0 2px currentColor); }
+          @keyframes nav-luz { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+          @media (prefers-reduced-motion: reduce) { .nav-luz { animation: none; } }
+        `}</style>
+      )}
     </>
   );
 }
