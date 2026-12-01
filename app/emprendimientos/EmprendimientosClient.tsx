@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import dynamic from "next/dynamic";
 import type { Development, DevelopmentStatus } from "@/data/types";
 import DevelopmentCard from "@/components/DevelopmentCard";
+import MiniAdorno from "@/components/navidad/MiniAdorno";
 
 const MapView = dynamic(() => import("@/components/MapView"), {
   ssr: false,
@@ -122,8 +123,11 @@ export default function EmprendimientosClient({ developments }: Props) {
 
       {filtered.length > 0 ? (
         <div className="flex flex-col gap-6">
-          {filtered.map((dev) => (
-            <DevelopmentCard key={dev.id} development={dev} />
+          {filtered.map((dev, i) => (
+            <div key={dev.id} className="relative">
+              <DevelopmentCard development={dev} />
+              <MiniAdorno i={i} className="-left-2 -top-3" />
+            </div>
           ))}
         </div>
       ) : (

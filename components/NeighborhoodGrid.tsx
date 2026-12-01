@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import MiniAdorno from "@/components/navidad/MiniAdorno";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { neighborhoods } from "@/data/neighborhoods";
@@ -35,8 +36,8 @@ export default function NeighborhoodGrid() {
           viewport={{ once: true, amount: 0.2 }}
           className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
         >
-          {neighborhoods.map((neighborhood) => (
-            <motion.div key={neighborhood.slug} variants={cardVariants}>
+          {neighborhoods.map((neighborhood, i) => (
+            <motion.div key={neighborhood.slug} variants={cardVariants} className="relative">
               <Link
                 href={`/ventas?zones=${encodeURIComponent(neighborhood.slug)}`}
                 className="group relative aspect-[3/4] sm:aspect-[4/3] rounded-2xl overflow-hidden block"
@@ -54,6 +55,7 @@ export default function NeighborhoodGrid() {
                   <p className="text-sm text-white/90 mt-1 drop-shadow-md">{neighborhood.description}</p>
                 </div>
               </Link>
+              <MiniAdorno i={i} className="-right-2 -top-3" />
             </motion.div>
           ))}
         </motion.div>

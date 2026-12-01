@@ -7,6 +7,7 @@ import { Map, EyeOff, X, ChevronLeft, ChevronRight, SearchX } from "lucide-react
 import FilterBar from "@/components/FilterBar";
 import CrossOpSuggestion from "@/components/CrossOpSuggestion";
 import PropertyCard from "@/components/PropertyCard";
+import MiniAdorno from "@/components/navidad/MiniAdorno";
 import PropertyQuickViewModal from "@/components/PropertyQuickViewModal";
 import MapView from "@/components/MapView";
 import SaveSearchAlert, { type AlertCriterion } from "@/components/SaveSearchAlert";
@@ -301,17 +302,25 @@ export default function PropertyListWithMap({
                       : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
                   }
                 >
-                  {visibleProperties.map((property) => (
-                    <PropertyCard
-                      key={property.id}
-                      property={property}
-                      compact={!desktopMapVisible}
-                      onHover={setHighlightedId}
-                      onQuickView={(prop) => {
-                        setQuickViewProperty(prop);
-                        setIsQuickViewOpen(true);
-                      }}
-                    />
+                  {visibleProperties.map((property, i) => (
+                    <div key={property.id} className="relative h-full">
+                      <PropertyCard
+                        property={property}
+                        compact={!desktopMapVisible}
+                        onHover={setHighlightedId}
+                        onQuickView={(prop) => {
+                          setQuickViewProperty(prop);
+                          setIsQuickViewOpen(true);
+                        }}
+                      />
+                      {/* Navidad: adornito en una esquina libre (en lista, arriba a la
+                          derecha sobre el precio; en grilla, abajo a la derecha). */}
+                      {desktopMapVisible ? (
+                        <MiniAdorno i={i} colgar className="-top-3 right-6" />
+                      ) : (
+                        <MiniAdorno i={i} className="-bottom-2 -right-2" />
+                      )}
+                    </div>
                   ))}
                 </div>
 
