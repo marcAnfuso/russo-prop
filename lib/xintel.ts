@@ -687,13 +687,16 @@ export async function fetchProperty(id: string): Promise<Property | null> {
     const ficha = r.ficha?.[0];
     if (!ficha) return null;
 
-    // Rescatar tour360 de la list (si está disponible).
+    // Rescatar tour360 de la list (si está disponible). De paso guardamos la
+    // ficha de la list: trae venta_precio y alquiler_precio por separado, que
+    // el detalle no manda.
     let tour360Url: string | undefined;
+    let listFicha: XintelListFicha | undefined;
     if (tourRes && tourRes.ok) {
       try {
         const tourData = (await tourRes.json()) as XintelListResponse;
-        const tourFicha = tourData?.resultado?.fichas?.[0];
-        tour360Url = tourFicha?.tour360 || undefined;
+        listFicha = tourData?.resultado?.fichas?.[0];
+        tour360Url = listFicha?.tour360 || undefined;
       } catch {
         tour360Url = undefined;
       }
@@ -757,16 +760,23 @@ export async function fetchProperty(id: string): Promise<Property | null> {
     })();
 
     const op = mapOperation(ficha.operacion);
+    // El detalle no trae venta_precio / alquiler_precio: los tomamos de la
+    // ficha de la list. Sin eso, una propiedad en venta Y alquiler caía a
+    // in_val (el valor de VENTA) y mostraba "$ 50.000" de alquiler en vez de
+    // "$ 420.000" (RUS11689, reportado por Lourdes el 2/12/2026).
     const rawPrice =
       op === "alquiler"
-        ? num(ficha.alquiler_precio)
-        : num(ficha.venta_precio);
+        ? num(ficha.alquiler_precio ?? listFicha?.alquiler_precio)
+        : num(ficha.venta_precio ?? listFicha?.venta_precio);
     // Mismo criterio que mapListFicha · ver precioAnulado().
     const priceOnRequest = precioAnulado(ficha);
     const price = priceOnRequest
       ? PRECIO_OCULTO
       : rawPrice || num(ficha.in_val) || parsePrecio(ficha.precio);
-    const monedaField = op === "alquiler" ? ficha.alquiler_moneda : ficha.venta_moneda;
+    const monedaField =
+      op === "alquiler"
+        ? ficha.alquiler_moneda ?? listFicha?.alquiler_moneda
+        : ficha.venta_moneda ?? listFicha?.venta_moneda;
     const currency =
       !rawPrice && !num(ficha.in_val) && ficha.precio && !monedaField
         ? inferCurrencyFromPrecio(ficha.precio) ?? mapCurrency(monedaField, op)
